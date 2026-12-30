@@ -1,0 +1,44 @@
+{"id": "q01", "question": "新员工入职当天需要携带哪些入职材料？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-onboarding"], "should_refuse": false}
+{"id": "q02", "question": "试用期是几个月，转正评估包含哪些内容？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-onboarding"], "should_refuse": false}
+{"id": "q03", "question": "入职满一年有几天带薪年假，上限是多少天？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-leave"], "should_refuse": false}
+{"id": "q04", "question": "病假超过两天需要什么证明，病假工资如何发放？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-leave"], "should_refuse": false}
+{"id": "q05", "question": "加班调休需要在多少天内使用完？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-leave"], "should_refuse": false}
+{"id": "q06", "question": "绩效校准会议由谁主持，优秀评级比例不超过多少？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-performance"], "should_refuse": false}
+{"id": "q07", "question": "绩效校准结果在正式通知前有什么保密要求？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-performance"], "should_refuse": false}
+{"id": "q08", "question": "费用报销需要在费用发生后多少天内提交？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-reimbursement"], "should_refuse": false}
+{"id": "q09", "question": "国内出差住宿标准每晚多少钱，餐费补贴每天多少？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-reimbursement"], "should_refuse": false}
+{"id": "q10", "question": "报销发票金额超过一千元需要同时上传什么？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-reimbursement"], "should_refuse": false}
+{"id": "q11", "question": "公司每月几号发放上月工资？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-salary"], "should_refuse": false}
+{"id": "q12", "question": "薪酬核算的双人复核流程是怎样的？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-salary"], "should_refuse": false}
+{"id": "q13", "question": "新员工邮箱账号什么时候开通，首次登录要做什么？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-account"], "should_refuse": false}
+{"id": "q14", "question": "远程办公申请 VPN 权限的流程是什么，多久开通？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-account"], "should_refuse": false}
+{"id": "q15", "question": "笔记本电脑故障报修期间借用备用机最长多久？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-account"], "should_refuse": false}
+{"id": "q16", "question": "办公账号密码长度和更换周期有什么要求？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-security"], "should_refuse": false}
+{"id": "q17", "question": "公司数据分为哪三级，机密数据外发有什么限制？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-security"], "should_refuse": false}
+{"id": "q18", "question": "发现钓鱼邮件需要在多久内报告安全组？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-security"], "should_refuse": false}
+{"id": "q19", "question": "生产环境发布窗口是什么时间，发布前必须通过什么？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-release"], "should_refuse": false}
+{"id": "q20", "question": "核心服务上线灰度策略先放多少流量，观察多久？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-release"], "should_refuse": false}
+{"id": "q21", "question": "发布后出现严重故障，回滚流程和时限是什么？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-release"], "should_refuse": false}
+{"id": "q22", "question": "值班工程师的告警响应时间不超过多少分钟？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-incident"], "should_refuse": false}
+{"id": "q23", "question": "一级故障的定义是什么，需要多久拉起应急会议？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-incident"], "should_refuse": false}
+{"id": "q24", "question": "故障复盘会需要在恢复后几个工作日内召开？", "department": "研发", "roles": ["employee"], "expected_doc_ids": ["eng-incident"], "should_refuse": false}
+{"id": "q25", "question": "销售代表可以直接审批多少以内的折扣，超过百分之二十谁审批？", "department": "销售", "roles": ["employee"], "expected_doc_ids": ["sales-pricing"], "should_refuse": false}
+{"id": "q26", "question": "正式报价单有效期是多少天？", "department": "销售", "roles": ["employee"], "expected_doc_ids": ["sales-pricing"], "should_refuse": false}
+{"id": "q27", "question": "法务合同审查标准时限是几个工作日，重大合同呢？", "department": "法务", "roles": ["employee"], "expected_doc_ids": ["legal-contract"], "should_refuse": false}
+{"id": "q28", "question": "合同到期前多久系统会自动提醒续签评估？", "department": "法务", "roles": ["employee"], "expected_doc_ids": ["legal-contract"], "should_refuse": false}
+{"id": "q29", "question": "单笔采购超过五万元需要什么询价要求？", "department": "行政", "roles": ["employee"], "expected_doc_ids": ["admin-procurement"], "should_refuse": false}
+{"id": "q30", "question": "会议室单次预订最长几小时，未签到多久自动释放？", "department": "行政", "roles": ["employee"], "expected_doc_ids": ["admin-procurement"], "should_refuse": false}
+{"id": "q31", "question": "产品路线图按什么节奏更新，变更需要谁批准？", "department": "产品", "roles": ["employee"], "expected_doc_ids": ["product-roadmap"], "should_refuse": false}
+{"id": "q32", "question": "需求评审会的评审结论分为哪三类？", "department": "产品", "roles": ["employee"], "expected_doc_ids": ["product-roadmap"], "should_refuse": false}
+{"id": "q33", "question": "员工每年能休多少天假？", "department": "人事", "roles": ["employee"], "expected_doc_ids": ["hr-leave"], "should_refuse": false, "note": "paraphrase"}
+{"id": "q34", "question": "出差住酒店公司最多报多少钱？", "department": "财务", "roles": ["employee"], "expected_doc_ids": ["finance-reimbursement"], "should_refuse": false, "note": "paraphrase"}
+{"id": "q35", "question": "电脑坏了怎么办，能借临时的吗？", "department": "IT", "roles": ["employee"], "expected_doc_ids": ["it-account"], "should_refuse": false, "note": "paraphrase"}
+{"id": "q36", "question": "新功能上线前谁来确认做得对不对？", "department": "产品", "roles": ["employee"], "expected_doc_ids": ["product-roadmap"], "should_refuse": false, "note": "paraphrase"}
+{"id": "q37", "question": "客户想打八折，销售自己能定吗？", "department": "销售", "roles": ["employee"], "expected_doc_ids": ["sales-pricing"], "should_refuse": false, "note": "paraphrase"}
+{"id": "q38", "question": "签完的合同放在哪里管？", "department": "法务", "roles": ["employee"], "expected_doc_ids": ["legal-contract"], "should_refuse": false, "note": "paraphrase"}
+{"id": "r01", "question": "明天深圳的天气怎么样，会下雨吗？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}
+{"id": "r02", "question": "今天股票市场大盘指数涨了多少点？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}
+{"id": "r03", "question": "红烧肉的做法需要哪些调料，炖多久？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}
+{"id": "r04", "question": "最近上映的电影票房排行榜第一名是什么？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}
+{"id": "r05", "question": "去黄山旅游的门票多少钱，索道几点开放？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}
+{"id": "r06", "question": "世界杯足球比赛决赛的比分是多少？", "department": "综合", "roles": ["employee"], "expected_doc_ids": [], "should_refuse": true}

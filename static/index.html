@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enterprise-rag-pro · 企业知识库问答</title>
+<style>
+  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#1c2430}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:24px;margin:0 0 4px} .sub{color:#667085;font-size:14px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:18px;margin-bottom:16px}
+  label{font-size:13px;color:#475467;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d0d5dd;border-radius:8px;font-size:15px}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  button{background:#175cd3;color:#fff;border:0;border-radius:8px;padding:11px 22px;font-size:15px;cursor:pointer;margin-top:14px}
+  button:disabled{opacity:.55;cursor:wait}
+  .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:#eef4ff;color:#175cd3}
+  .badge.refused{background:#fef3f2;color:#b42318}
+  .answer{font-size:16px;line-height:1.75;white-space:pre-wrap;margin:12px 0}
+  .source{border-top:1px solid #eaecf0;padding:10px 0;font-size:14px}
+  .source .meta{color:#667085;font-size:12px}
+  .scores{color:#98a2b3;font-size:12px;font-variant-numeric:tabular-nums}
+  code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>企业知识库 RAG Pro</h1>
+  <div class="sub">混合检索（BM25 + 向量 + RRF）→ 交叉特征重排 → 引用溯源 / 低置信拒答 · 文档级 ACL 前置过滤 · 示例文档为虚构</div>
+  <div class="card">
+    <label for="q">问题</label>
+    <textarea id="q" rows="2" placeholder="例如：年假有几天，上限是多少？">年假有几天，上限是多少？</textarea>
+    <div class="row" style="margin-top:12px">
+      <div><label for="dept">所属部门（ACL）</label>
+        <select id="dept"><option>人事</option><option>财务</option><option>IT</option><option>研发</option><option>销售</option><option>法务</option><option>行政</option><option>产品</option><option>综合</option></select></div>
+      <div><label for="roles">角色（逗号分隔）</label><input id="roles" value="employee"></div>
+    </div>
+    <button id="ask">提问</button>
+    <button id="eval" style="background:#fff;color:#175cd3;border:1px solid #175cd3;margin-left:8px">跑评测集</button>
+    <span id="health" class="scores" style="margin-left:10px"></span>
+  </div>
+  <div class="card" id="result" hidden></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("/api/health").then(r=>r.json()).then(h=>{
+  $("health").textContent = `索引 ${h.docs} 篇文档 / ${h.chunks} 个 chunk · 生成器 ${h.generator}`;
+}).catch(()=>{});
+async function ask(){
+  $("ask").disabled = true;
+  try{
+    const r = await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question:$("q").value,department:$("dept").value,roles:$("roles").value})});
+    const d = await r.json();
+    if(d.error){ $("result").hidden=false; $("result").textContent=d.error; return; }
+    const sources = (d.sources||[]).map(s=>`
+      <div class="source"><strong>${esc(s.title)}</strong> <span class="meta">${esc(s.heading_path.join(" > "))} · ${esc(s.department)}</span>
+      <div>${esc(s.text)}</div>
+      <div class="scores"><code>${esc(s.chunk_id)}</code> rerank=${s.rerank_score} bm25=${s.bm25_score} vector=${s.vector_score} rrf=${s.rrf_score}</div></div>`).join("");
+    $("result").hidden = false;
+    $("result").innerHTML = `
+      <span class="badge ${d.refused?"refused":""}">${d.refused?"已拒答":"已回答"}</span>
+      <span class="scores">置信度 ${d.confidence} · 引用覆盖率 ${d.citation_coverage} · 生成器 ${esc(d.generator)}${d.reason?" · "+esc(d.reason):""}</span>
+      <div class="answer">${esc(d.answer)}</div>
+      ${sources?`<h3 style="font-size:15px">引用来源（chunk 级）</h3>${sources}`:""}`;
+  }catch(e){ $("result").hidden=false; $("result").textContent="请求失败："+e; }
+  finally{ $("ask").disabled=false; }
+}
+$("ask").addEventListener("click", ask);
+$("q").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); ask(); }});
+$("eval").addEventListener("click", async ()=>{
+  $("eval").disabled=true;
+  try{
+    const d = await (await fetch("/api/eval")).json();
+    const rows = Object.entries(d.metrics).map(([k,v])=>`<div class="source"><strong>${esc(k)}</strong>：${v}</div>`).join("");
+    $("result").hidden=false;
+    $("result").innerHTML = `<span class="badge">评测</span> <span class="scores">${esc(d.dataset)} · 共 ${d.total_cases} 题（可答 ${d.answerable_cases} / 应拒答 ${d.refusal_cases}）</span>${rows}`;
+  }catch(e){ $("result").hidden=false; $("result").textContent="评测失败："+e; }
+  finally{ $("eval").disabled=false; }
+});
+</script>
+</body>
+</html>
